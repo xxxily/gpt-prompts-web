@@ -25,6 +25,7 @@ python3 scripts/import_awesome_gpt_image_2.py --download-images
 7. Normalizes localization metadata (`categoryEn` and available `titleEn`) for gallery display.
 8. Mirrors upstream images locally when `--download-images` is used.
 9. Validates unique IDs, required fields, and local image paths before writing `data.js`.
+10. After importing or adding images, run `python3 scripts/generate_webp_images.py` to create missing WebP siblings.
 
 ## Current import summary
 

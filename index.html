@@ -887,7 +887,9 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            padding: 16px;
             z-index: 9999;
+            box-sizing: border-box;
             animation: fadeIn 0.3s ease-out;
         }
         .image-modal-close {
@@ -900,6 +902,7 @@
             cursor: pointer;
             padding: 8px;
             transition: color 0.3s;
+            z-index: 2;
         }
         .image-modal-close:hover { color: white; }
         .image-modal-close:focus-visible {
@@ -907,12 +910,97 @@
             outline: 3px solid rgba(34, 197, 94, 0.45);
             outline-offset: 2px;
         }
+        .image-modal-figure {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 90vw;
+            max-height: 90vh;
+            margin: 0;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
         .image-modal-img {
+            display: block;
             max-width: 90vw;
             max-height: 90vh;
             object-fit: contain;
-            border-radius: 8px;
-            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .image-modal-info {
+            display: none;
+        }
+        @media (min-width: 768px) and (hover: hover) and (pointer: fine) {
+            .image-modal-info {
+                position: absolute;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                display: flex;
+                align-items: flex-end;
+                flex-wrap: wrap;
+                gap: 18px;
+                padding: 72px 22px 20px;
+                color: white;
+                background: linear-gradient(to top, rgba(2, 6, 23, 0.94), rgba(2, 6, 23, 0.68) 56%, transparent);
+                opacity: 0;
+                pointer-events: none;
+                transform: translateY(10px);
+                transition: opacity 0.18s ease, transform 0.18s ease;
+            }
+            .image-modal-figure:hover .image-modal-info,
+            .image-modal-figure:focus-within .image-modal-info {
+                opacity: 1;
+                pointer-events: auto;
+                transform: translateY(0);
+            }
+            .image-modal-info-main {
+                min-width: 0;
+                flex: 1 1 260px;
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+            }
+            .image-modal-info-kicker {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                color: rgba(134, 239, 172, 0.98);
+                font-size: 11px;
+                font-weight: 900;
+                letter-spacing: 0.16em;
+                text-transform: uppercase;
+            }
+            .image-modal-info-title {
+                margin: 0;
+                font-size: 18px;
+                line-height: 1.2;
+                font-weight: 900;
+                overflow: hidden;
+                display: -webkit-box;
+                -webkit-line-clamp: 1;
+                -webkit-box-orient: vertical;
+            }
+            .image-modal-info-text {
+                margin: 0;
+                max-width: 780px;
+                color: rgba(255, 255, 255, 0.86);
+                font-family: 'Fira Code', monospace;
+                font-size: 12px;
+                line-height: 1.55;
+                overflow: hidden;
+                overflow-wrap: anywhere;
+                display: -webkit-box;
+                -webkit-line-clamp: 3;
+                -webkit-box-orient: vertical;
+            }
+            .image-modal-generate {
+                flex: 0 0 auto;
+                min-width: 132px;
+                align-self: flex-end;
+                margin-left: auto;
+            }
         }
 
         /* Prompt Modal */
@@ -1031,6 +1119,7 @@
             .prompt-card-img-fallback,
             .prompt-card-view-link,
             .prompt-card-action-btn,
+            .image-modal-info,
             .prompt-modal,
             .prompt-modal-close {
                 transition: none;
@@ -1057,8 +1146,8 @@
         var LANGUAGE_STORAGE_KEY = 'uiLanguage';
         var GITHUB_REPO_URL = 'https://github.com/xxxily/gpt-prompts-web';
         var TRANSLATIONS = {
-            zh: { pageTitle: "GPT Prompts Web · GPT-Image-2 提示词图库", pageDescription: "精选 GPT-Image-2 提示词图库，支持中英文分类、案例标题与搜索。", searchPlaceholder: "搜索提示词、作者或分类…", searchLabel: "搜索提示词、作者或分类", categories: "分类导航", allPrompts: "全部案例", copy: "复制提示词", copied: "已复制!", generateSame: "生成同款", viewPrompt: "提示词", promptKicker: "完整提示词", viewOnX: "来源", noResults: "未找到相关结果", found: "共找到", cases: "个案例", clearFilters: "清除筛选", about: "关于", aboutDesc: "高质量 GPT-Image-2 提示词集合，已补全中英文分类与案例标题。提示词正文保留原始语言。", footerBrand: "GPT PROMPTS", footerSub: "WEB", theme: "切换外观", loading: "正在加载数据…", dataLoadError: "数据加载失败，请刷新页面重试。", imageUnavailable: "图片暂不可用", skipToContent: "跳到主内容", clickToZoom: "点击放大", closeImage: "关闭", closePrompt: "关闭提示词弹窗", searchResults: "搜索结果", discover: "探索作品", language: "切换语言" },
-            en: { pageTitle: "GPT Prompts Web · GPT-Image-2 Prompt Gallery", pageDescription: "A curated GPT-Image-2 prompt gallery with bilingual categories, case titles, and search. Prompt text stays in its original language.", searchPlaceholder: "Search prompts, authors, or categories…", searchLabel: "Search prompts, authors, or categories", categories: "Categories", allPrompts: "All Cases", copy: "Copy Prompt", copied: "Copied!", generateSame: "Remix", viewPrompt: "Prompt", promptKicker: "Full Prompt", viewOnX: "Source", noResults: "No results found", found: "Found", cases: "cases", clearFilters: "Clear", about: "About", aboutDesc: "A curated GPT-Image-2 prompt gallery with bilingual categories and case titles. Prompt bodies stay in their original language.", footerBrand: "GPT PROMPTS", footerSub: "WEB", theme: "Toggle Theme", loading: "Loading data…", dataLoadError: "Data failed to load. Please refresh and try again.", imageUnavailable: "Image unavailable", skipToContent: "Skip to content", clickToZoom: "Click to zoom", closeImage: "Close", closePrompt: "Close prompt dialog", searchResults: "Search Results", discover: "Discover Work", language: "Toggle language" }
+            zh: { pageTitle: "GPT Prompts Web · GPT-Image-2 提示词图库", pageDescription: "精选 GPT-Image-2 提示词图库，支持中英文分类、案例标题与搜索。", searchPlaceholder: "搜索提示词、作者或分类…", searchLabel: "搜索提示词、作者或分类", categories: "分类导航", allPrompts: "全部案例", copy: "复制提示词", copied: "已复制!", generateSame: "生成同款", viewPrompt: "提示词", promptKicker: "完整提示词", viewOnX: "来源", noResults: "未找到相关结果", found: "共找到", cases: "个案例", clearFilters: "清除筛选", about: "关于", aboutDesc: "高质量 GPT-Image-2 提示词集合。", footerBrand: "GPT PROMPTS", footerSub: "WEB", theme: "切换外观", loading: "正在加载数据…", dataLoadError: "数据加载失败，请刷新页面重试。", imageUnavailable: "图片暂不可用", skipToContent: "跳到主内容", clickToZoom: "点击放大", closeImage: "关闭", closePrompt: "关闭提示词弹窗", searchResults: "搜索结果", discover: "探索作品", language: "切换语言" },
+            en: { pageTitle: "GPT Prompts Web · GPT-Image-2 Prompt Gallery", pageDescription: "A curated GPT-Image-2 prompt gallery with bilingual categories, case titles, and search. Prompt text stays in its original language.", searchPlaceholder: "Search prompts, authors, or categories…", searchLabel: "Search prompts, authors, or categories", categories: "Categories", allPrompts: "All Cases", copy: "Copy Prompt", copied: "Copied!", generateSame: "Remix", viewPrompt: "Prompt", promptKicker: "Full Prompt", viewOnX: "Source", noResults: "No results found", found: "Found", cases: "cases", clearFilters: "Clear", about: "About", aboutDesc: "A high-quality GPT-Image-2 prompt collection.", footerBrand: "GPT PROMPTS", footerSub: "WEB", theme: "Toggle Theme", loading: "Loading data…", dataLoadError: "Data failed to load. Please refresh and try again.", imageUnavailable: "Image unavailable", skipToContent: "Skip to content", clickToZoom: "Click to zoom", closeImage: "Close", closePrompt: "Close prompt dialog", searchResults: "Search Results", discover: "Discover Work", language: "Toggle language" }
         };
         var CATEGORY_LABELS = {
             'UI 与社交媒体': { zh: 'UI 与社交媒体', en: 'UI & Social Media' },
@@ -1090,6 +1179,8 @@
         var promptModalReturnFocus = null;
         var modalLockCount = 0;
         var lazyLoadedSet = {};
+        var missingWebpSet = {};
+        var supportsWebp = detectWebpSupport();
         var copiedTimeouts = {};
         var contentRenderToken = 0;
         var searchDebounceTimer = null;
@@ -1205,6 +1296,44 @@
             return 'https://img-playground.anzz.site/?prompt=' + encodeURIComponent(prompt);
         }
 
+        function detectWebpSupport() {
+            try {
+                var canvas = document.createElement('canvas');
+                return !!(canvas.getContext && canvas.toDataURL && canvas.toDataURL('image/webp').indexOf('data:image/webp') === 0);
+            } catch (err) {
+                return false;
+            }
+        }
+
+        function getWebpSrc(src) {
+            return String(src || '').replace(/(\.(?:jpe?g|png))(?=([?#]|$))/i, '.webp');
+        }
+
+        function getPreferredImageSrc(src) {
+            var originalSrc = String(src || '');
+            var webpSrc = getWebpSrc(originalSrc);
+            if (!supportsWebp || !webpSrc || webpSrc === originalSrc || missingWebpSet[webpSrc]) {
+                return originalSrc;
+            }
+            return webpSrc;
+        }
+
+        function setImageSourceWithFallback(img, src, onFinalError) {
+            var originalSrc = String(src || '');
+            var preferredSrc = getPreferredImageSrc(originalSrc);
+            var canFallbackToOriginal = preferredSrc !== originalSrc;
+            img.addEventListener('error', function() {
+                if (canFallbackToOriginal) {
+                    missingWebpSet[preferredSrc] = true;
+                    canFallbackToOriginal = false;
+                    img.src = originalSrc;
+                    return;
+                }
+                if (onFinalError) onFinalError();
+            });
+            img.src = preferredSrc;
+        }
+
         function copyPromptText(text) {
             return new Promise(function(resolve, reject) {
                 var ta = document.createElement('textarea');
@@ -1297,9 +1426,8 @@
             fallback.innerHTML = '<span class="prompt-card-img-fallback-text">' + esc(TRANSLATIONS[uiLanguage].imageUnavailable) + '</span>';
         }
 
-        function createPromptImage(src, alt, fallback) {
+        function createPromptImage(src, alt, fallback, item) {
             var img = document.createElement('img');
-            img.src = src;
             img.alt = alt;
             img.width = 640;
             img.height = 800;
@@ -1308,16 +1436,21 @@
             img.addEventListener('load', function() {
                 if (fallback && fallback.parentElement) fallback.remove();
             });
-            img.addEventListener('error', function() {
+            img.addEventListener('click', function() { openModal(item); });
+            setImageSourceWithFallback(img, src, function() {
                 markImageFallbackError(fallback);
                 img.remove();
             });
-            img.addEventListener('click', function() { openModal(src, alt); });
             return img;
         }
 
-        function openModal(src, alt) {
-            modalImage = { src: src, alt: alt };
+        function openModal(item) {
+            if (!item) return;
+            var t = TRANSLATIONS[uiLanguage];
+            var src = item.image;
+            var alt = getLocalizedTitle(item, uiLanguage);
+            var prompt = item.prompt || '';
+            modalImage = { src: src, alt: alt, item: item };
             var existing = document.getElementById('image-modal');
             if (existing) existing.remove();
 
@@ -1326,11 +1459,27 @@
             el.className = 'image-modal';
             el.setAttribute('role', 'dialog');
             el.setAttribute('aria-modal', 'true');
-            el.setAttribute('aria-label', TRANSLATIONS[uiLanguage].clickToZoom);
-            el.innerHTML = '<button class="image-modal-close" type="button" aria-label="' + esc(TRANSLATIONS[uiLanguage].closeImage) + '">' + iconHTML('x', 'w-8 h-8') + '</button><img src="' + esc(src) + '" alt="' + esc(alt) + '" class="image-modal-img" />';
+            el.setAttribute('aria-label', t.clickToZoom);
+            el.innerHTML = '<button class="image-modal-close" type="button" aria-label="' + esc(t.closeImage) + '">' + iconHTML('x', 'w-8 h-8') + '</button>' +
+                '<figure class="image-modal-figure">' +
+                '<img alt="' + esc(alt) + '" class="image-modal-img" />' +
+                '<figcaption class="image-modal-info">' +
+                '<div class="image-modal-info-main">' +
+                '<div class="image-modal-info-kicker">' + iconHTML('terminal', 'w-3-5 h-3-5') + esc(t.viewPrompt) + '</div>' +
+                '<h3 class="image-modal-info-title">' + esc(alt) + '</h3>' +
+                '<p class="image-modal-info-text">' + esc(prompt) + '</p>' +
+                '</div>' +
+                '<a class="prompt-card-view-link prompt-card-generate-link image-modal-generate" href="' + esc(getGenerateUrl(prompt)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(t.generateSame) + '" title="' + esc(t.generateSame) + '">' + iconHTML('wand-sparkles', 'w-3-5 h-3-5') + '<span>' + esc(t.generateSame) + '</span></a>' +
+                '</figcaption>' +
+                '</figure>';
             document.getElementById('root').appendChild(el);
             var modalImg = el.querySelector('.image-modal-img');
-            if (modalImg) modalImg.decoding = 'async';
+            if (modalImg) {
+                modalImg.decoding = 'async';
+                setImageSourceWithFallback(modalImg, src, function() {
+                    modalImg.alt = t.imageUnavailable;
+                });
+            }
             el.querySelector('.image-modal-close').addEventListener('click', closeModal);
             el.addEventListener('click', function(e) { if (e.target === el) closeModal(); });
             modalEscHandler = function(e) { if (e.key === 'Escape') closeModal(); };
@@ -1417,13 +1566,13 @@
 
             var src = item.image, alt = getLocalizedTitle(item, lang);
             if (lazyLoadedSet[src]) {
-                imgWrap.appendChild(createPromptImage(src, alt, fb));
+                imgWrap.appendChild(createPromptImage(src, alt, fb, item));
             } else {
                 (function(ob) {
                     var ov = new IntersectionObserver(function(entries) {
                         if (entries[0].isIntersecting) {
                             lazyLoadedSet[src] = true;
-                            ob.parentElement.appendChild(createPromptImage(src, alt, ob));
+                            ob.parentElement.appendChild(createPromptImage(src, alt, ob, item));
                             ov.disconnect();
                         }
                     }, { rootMargin: '300px' });
@@ -1528,6 +1677,23 @@
             if (si) {
                 si.placeholder = t.searchPlaceholder;
                 si.setAttribute('aria-label', t.searchLabel);
+            }
+            var searchLabel = document.querySelector('label[for="search-input-el"]');
+            if (searchLabel) searchLabel.textContent = t.searchLabel;
+            var categoryLabel = document.querySelector('.sidebar-cat-label');
+            if (categoryLabel) categoryLabel.textContent = t.categories;
+            var sidebarBrand = document.querySelector('.sidebar-logo-brand');
+            if (sidebarBrand) sidebarBrand.textContent = t.footerBrand;
+            var sidebarSub = document.querySelector('.sidebar-logo-sub');
+            if (sidebarSub) sidebarSub.textContent = t.footerSub;
+            var aboutTitle = document.querySelector('.sidebar-about-title');
+            if (aboutTitle) aboutTitle.textContent = t.about;
+            var aboutDesc = document.querySelector('.sidebar-about-desc');
+            if (aboutDesc) aboutDesc.textContent = t.aboutDesc;
+            var sidebarToggle = document.querySelector('.sidebar-toggle-btn');
+            if (sidebarToggle) {
+                sidebarToggle.title = t.categories;
+                sidebarToggle.setAttribute('aria-label', t.categories);
             }
         }
 

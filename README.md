@@ -33,6 +33,7 @@ You can also open `index.html` directly in a browser, but serving from localhost
 ├── index.html                  # Static gallery UI, styles, and runtime logic
 ├── data.js                     # Generated prompt case data consumed by the page
 ├── scripts/
+│   ├── generate_webp_images.py
 │   └── import_awesome_gpt_image_2.py
 ├── docs/
 │   └── data-import.md          # Data refresh workflow notes
@@ -55,6 +56,21 @@ python3 scripts/import_awesome_gpt_image_2.py --download-images
 ```
 
 See [`docs/data-import.md`](docs/data-import.md) for details.
+
+## Image Optimization
+
+The gallery keeps the original jpg/png files as the compatibility fallback and
+generates same-name WebP siblings for browsers that support WebP:
+
+```bash
+python3 scripts/generate_webp_images.py
+```
+
+Run this after adding or downloading new case images. The script scans
+`repo/images`, skips WebP files that are already current, and regenerates files
+only when the source image is newer. The runtime still falls back to the original
+jpg/png if a browser does not support WebP or if a matching `.webp` file is
+missing.
 
 ## Internationalization Notes
 
