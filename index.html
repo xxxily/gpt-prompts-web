@@ -1,21 +1,25 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Awesome GPT-Image-2 Prompts Gallery</title>
+    <title>GPT Prompts Web · GPT-Image-2 Prompt Gallery</title>
+    <meta name="description" content="A curated GPT-Image-2 prompt gallery with bilingual categories, case titles, and search. Prompt text stays in its original language.">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%2322C55E%27%2F%3E%3Crect%20x%3D%2714%27%20y%3D%2718%27%20width%3D%2736%27%20height%3D%2728%27%20rx%3D%278%27%20fill%3D%27none%27%20stroke%3D%27white%27%20stroke-width%3D%274%27%2F%3E%3Cpath%20d%3D%27M22%2028h20M22%2036h13%27%20stroke%3D%27white%27%20stroke-width%3D%274%27%20stroke-linecap%3D%27round%27%2F%3E%3Cpath%20d%3D%27M43%209l2.4%206.4L52%2018l-6.6%202.6L43%2027l-2.4-6.4L34%2018l6.6-2.6L43%209z%27%20fill%3D%27white%27%2F%3E%3C%2Fsvg%3E">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 
-    <script src="./data.js"></script>
+    <script src="./data.js" defer onload="window.__PROMPTS_DATA_READY__ && window.__PROMPTS_DATA_READY__()" onerror="window.__PROMPTS_DATA_FAILED__ && window.__PROMPTS_DATA_FAILED__()"></script>
 
     <script>
         // Inline SVG icons - Lucide replacement
         const ICONS = {
+            'prompt-logo': '<rect x="3" y="5" width="18" height="15" rx="4"/><path d="M8 11h8"/><path d="M8 15h5"/><path d="M18 2l1.1 3 2.9 1.1-2.9 1.1L18 10l-1.1-2.8L14 6.1 16.9 5 18 2Z" fill="currentColor" stroke="none"/>',
             'sparkle': '<path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446A9 9 0 1 1 8.25 4.078 7.5 7.5 0 0 0 12 3Z"/><path d="M12 14v4"/><path d="M10 16h4"/>',
             'sparkles': '<path d="M9.937 15.5A2 2 0 0 0 8.5 14.063l0 0a2 2 0 0 0 0-2.126l0 0A2 2 0 0 0 9.937 10.5"/><path d="m12 2 1.5 4.5L18 8l-4.5 1.5L12 14l-1.5-4.5L6 8l4.5-1.5z"/><path d="M18.5 8.5a2 2 0 0 0 1.437-1.437l0 0a2 2 0 0 0 0-2.126l0 0A2 2 0 0 0 18.5 3.5"/><path d="m22 12-1.5 4.5L16 18l4.5 1.5L22 24"/>',
+            'wand-sparkles': '<path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72Z"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/>',
             'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
             'external-link': '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
             'user': '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
@@ -34,6 +38,10 @@
             'zap': '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>',
             'github': '<path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/>'
         };
+        window.__PROMPTS_DATA_READY_PENDING__ = false;
+        window.__PROMPTS_DATA_FAILED_PENDING__ = false;
+        window.__PROMPTS_DATA_READY__ = function() { window.__PROMPTS_DATA_READY_PENDING__ = true; };
+        window.__PROMPTS_DATA_FAILED__ = function() { window.__PROMPTS_DATA_FAILED_PENDING__ = true; };
     </script>
 
     <style>
@@ -46,8 +54,11 @@
             --card: #F8FAFC;
             --border: #E2E8F0;
             --muted: #64748B;
+            --skeleton-base: #E2E8F0;
+            --skeleton-shine: #F8FAFC;
             --sidebar: rgba(255, 255, 255, 0.8);
             --sidebar-w: 288px; /* 72 * 4 */
+            color-scheme: light;
         }
         .dark {
             --background: #020617;
@@ -55,7 +66,10 @@
             --card: #0F172A;
             --border: #1E293B;
             --muted: #94A3B8;
+            --skeleton-base: #1E293B;
+            --skeleton-shine: #334155;
             --sidebar: rgba(15, 23, 42, 0.8);
+            color-scheme: dark;
         }
 
         html { scroll-behavior: smooth; }
@@ -67,6 +81,40 @@
             transition: background-color 0.3s ease;
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+        }
+
+        .skip-link {
+            position: fixed;
+            top: 16px;
+            left: 16px;
+            z-index: 10000;
+            padding: 12px 18px;
+            background: var(--foreground);
+            color: var(--background);
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 900;
+            text-decoration: none;
+            transform: translateY(-150%);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 16px 34px rgba(15, 23, 42, 0.24);
+        }
+        .skip-link:focus-visible {
+            transform: translateY(0);
+            outline: 3px solid rgba(34, 197, 94, 0.5);
+            outline-offset: 3px;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
         }
 
         /* Scrollbar */
@@ -195,15 +243,15 @@
         }
         .sidebar-logo-icon {
             width: 48px; height: 48px;
-            background: var(--primary);
+            background: linear-gradient(135deg, #22C55E, #14B8A6);
             border-radius: 16px;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 10px 25px rgba(34, 197, 94, 0.4);
-            transition: transform 0.5s;
+            box-shadow: 0 10px 25px rgba(34, 197, 94, 0.36);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
         }
-        .sidebar-logo-icon:hover { transform: rotate(12deg); }
+        .sidebar-logo-icon:hover { transform: translateY(-2px) rotate(4deg); box-shadow: 0 14px 30px rgba(34, 197, 94, 0.42); }
         .sidebar-logo-icon svg { color: white; }
         .sidebar-logo-text { display: flex; flex-direction: column; }
         .sidebar-logo-brand { font-weight: 900; font-size: 20px; letter-spacing: 0.25em; text-transform: uppercase; line-height: 1.2; margin-bottom: 4px; }
@@ -243,6 +291,11 @@
             margin-bottom: 8px;
         }
         .cat-btn:hover { background: var(--card); color: var(--foreground); }
+        .cat-btn:focus-visible {
+            outline: 3px solid rgba(34, 197, 94, 0.35);
+            outline-offset: 2px;
+            color: var(--foreground);
+        }
         .cat-btn.active {
             background: var(--primary);
             color: white;
@@ -329,7 +382,6 @@
             font-size: 14px;
             font-weight: 500;
             color: var(--foreground);
-            outline: none;
             transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
             font-family: inherit;
         }
@@ -495,6 +547,7 @@
             height: 100%;
             object-fit: cover;
             z-index: 10;
+            cursor: zoom-in;
             transition: transform 0.35s ease, filter 0.35s ease;
         }
         .prompt-card:hover .prompt-card-img-wrap img,
@@ -505,7 +558,27 @@
         .prompt-card-img-fallback {
             position: absolute;
             inset: 0;
-            background: var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(90deg, var(--skeleton-base) 0%, var(--skeleton-shine) 48%, var(--skeleton-base) 100%);
+            background-size: 200% 100%;
+            animation: shimmer 1.4s ease-in-out infinite;
+            color: var(--muted);
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            text-align: center;
+            padding: 24px;
+        }
+        .prompt-card-img-fallback.is-error {
+            background: var(--card);
+            animation: none;
+            border-bottom: 1px solid var(--border);
+        }
+        .prompt-card-img-fallback-text {
+            max-width: 18ch;
         }
         .prompt-card-img-overlay {
             position: absolute;
@@ -525,41 +598,57 @@
         .prompt-card-hover-actions {
             display: flex;
             align-items: center;
-            gap: 10px;
-            flex-wrap: wrap;
+            gap: 6px;
+            flex-wrap: nowrap;
             pointer-events: auto;
+            max-width: 100%;
         }
         .prompt-card-view-link {
             background: rgba(255, 255, 255, 0.16);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             color: white;
-            padding: 10px 14px;
+            padding: 8px 10px;
             border: 1px solid rgba(255, 255, 255, 0.26);
             border-radius: 999px;
-            font-size: 12px;
+            font-size: 11px;
             font-weight: 900;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 6px;
             transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
             text-decoration: none;
             pointer-events: auto;
-            max-width: fit-content;
-            min-height: 40px;
+            flex: 0 1 auto;
+            max-width: 100%;
+            min-width: 0;
+            min-height: 36px;
             cursor: pointer;
             font-family: inherit;
+            line-height: 1;
+            white-space: nowrap;
+            touch-action: manipulation;
         }
         .prompt-card-view-link:hover,
         .prompt-card-view-link:focus-visible {
             background: rgba(255, 255, 255, 0.28);
             border-color: rgba(255, 255, 255, 0.56);
             transform: translateY(-1px);
-            outline: none;
         }
         .prompt-card-view-link:focus-visible {
             box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.42), 0 12px 24px rgba(0, 0, 0, 0.18);
+        }
+        .prompt-card-generate-link {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.92), rgba(16, 185, 129, 0.58));
+            border-color: rgba(134, 239, 172, 0.7);
+            box-shadow: 0 10px 24px rgba(34, 197, 94, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        }
+        .prompt-card-generate-link:hover,
+        .prompt-card-generate-link:focus-visible {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 1), rgba(16, 185, 129, 0.78));
+            border-color: rgba(187, 247, 208, 0.92);
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.28), 0 14px 30px rgba(34, 197, 94, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
         }
         .prompt-card-body {
             padding: 20px;
@@ -623,6 +712,12 @@
             background: var(--primary);
             color: white;
         }
+        .prompt-card-source-modal-btn {
+            background: var(--card);
+            color: var(--foreground);
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+        }
         .prompt-card-action-btn:hover { opacity: 0.9; }
         .prompt-card-action-btn:focus-visible {
             outline: 3px solid rgba(34, 197, 94, 0.35);
@@ -640,6 +735,11 @@
                 padding: 9px 8px;
             }
             .prompt-card-action-btn .prompt-action-text { display: none; }
+        }
+        @media (max-width: 480px) {
+            .prompt-card-img-overlay { padding: 16px; }
+            .prompt-card-source-link { display: none; }
+            .prompt-card-view-link { min-height: 38px; padding: 8px 9px; }
         }
         @media (hover: none) {
             .prompt-card-img-overlay {
@@ -730,12 +830,17 @@
             gap: 16px;
         }
         .footer-brand-icon {
-            background: rgba(34, 197, 94, 0.2);
-            padding: 10px;
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #22C55E, #14B8A6);
             border-radius: 16px;
-            color: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(34, 197, 94, 0.24);
         }
-        .footer-brand-icon svg { fill: var(--primary); }
+        .footer-brand-icon svg { color: white; }
         .footer-brand-text { display: flex; flex-direction: column; }
         .footer-brand-name { font-weight: 900; letter-spacing: 0.25em; font-size: 24px; text-transform: uppercase; line-height: 1; }
         .footer-brand-sub { font-weight: 900; font-size: 10px; color: var(--primary); letter-spacing: 0.45em; text-transform: uppercase; line-height: 1; opacity: 0.8; }
@@ -883,7 +988,6 @@
             color: var(--foreground);
             border-color: rgba(34, 197, 94, 0.55);
             transform: translateY(-1px);
-            outline: none;
         }
         .prompt-modal-close:focus-visible {
             box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.32);
@@ -924,6 +1028,7 @@
             .prompt-card,
             .prompt-card-img-wrap img,
             .prompt-card-img-overlay,
+            .prompt-card-img-fallback,
             .prompt-card-view-link,
             .prompt-card-action-btn,
             .prompt-modal,
@@ -941,6 +1046,7 @@
     </style>
 </head>
 <body>
+    <a id="skip-link" class="skip-link" href="#main-area">跳到主内容</a>
     <div id="root"></div>
 
     <script>
@@ -948,9 +1054,26 @@
         'use strict';
 
         var BATCH_SIZE = 12;
+        var LANGUAGE_STORAGE_KEY = 'uiLanguage';
+        var GITHUB_REPO_URL = 'https://github.com/xxxily/gpt-prompts-web';
         var TRANSLATIONS = {
-            zh: { searchPlaceholder: "搜索提示词、作者或分类...", categories: "分类导航", allPrompts: "全部案例", copy: "复制提示词", copied: "已复制!", generateSame: "生成同款", viewPrompt: "查看提示词", promptKicker: "完整提示词", viewOnX: "在 X 上查看", noResults: "未找到相关结果", found: "共找到", cases: "个案例", clearFilters: "清除筛选", about: "关于", aboutDesc: "高质量 GPT-Image-2 提示词集合。", footerBrand: "GPT GALLERY", theme: "切换外观", loading: "正在加载数据...", clickToZoom: "点击放大", closeImage: "关闭", closePrompt: "关闭提示词弹窗" },
-            en: { searchPlaceholder: "Search prompts...", categories: "Categories", allPrompts: "All Cases", copy: "Copy Prompt", copied: "Copied!", generateSame: "Generate Same", viewPrompt: "View Prompt", promptKicker: "Full Prompt", viewOnX: "View on X", noResults: "No results found", found: "Found", cases: "cases", clearFilters: "Clear", about: "About", aboutDesc: "Curated GPT-Image-2 prompts.", footerBrand: "GPT GALLERY", theme: "Toggle Theme", loading: "Loading data...", clickToZoom: "Click to zoom", closeImage: "Close", closePrompt: "Close prompt dialog" }
+            zh: { pageTitle: "GPT Prompts Web · GPT-Image-2 提示词图库", pageDescription: "精选 GPT-Image-2 提示词图库，支持中英文分类、案例标题与搜索。", searchPlaceholder: "搜索提示词、作者或分类…", searchLabel: "搜索提示词、作者或分类", categories: "分类导航", allPrompts: "全部案例", copy: "复制提示词", copied: "已复制!", generateSame: "生成同款", viewPrompt: "提示词", promptKicker: "完整提示词", viewOnX: "来源", noResults: "未找到相关结果", found: "共找到", cases: "个案例", clearFilters: "清除筛选", about: "关于", aboutDesc: "高质量 GPT-Image-2 提示词集合，已补全中英文分类与案例标题。提示词正文保留原始语言。", footerBrand: "GPT PROMPTS", footerSub: "WEB", theme: "切换外观", loading: "正在加载数据…", dataLoadError: "数据加载失败，请刷新页面重试。", imageUnavailable: "图片暂不可用", skipToContent: "跳到主内容", clickToZoom: "点击放大", closeImage: "关闭", closePrompt: "关闭提示词弹窗", searchResults: "搜索结果", discover: "探索作品", language: "切换语言" },
+            en: { pageTitle: "GPT Prompts Web · GPT-Image-2 Prompt Gallery", pageDescription: "A curated GPT-Image-2 prompt gallery with bilingual categories, case titles, and search. Prompt text stays in its original language.", searchPlaceholder: "Search prompts, authors, or categories…", searchLabel: "Search prompts, authors, or categories", categories: "Categories", allPrompts: "All Cases", copy: "Copy Prompt", copied: "Copied!", generateSame: "Remix", viewPrompt: "Prompt", promptKicker: "Full Prompt", viewOnX: "Source", noResults: "No results found", found: "Found", cases: "cases", clearFilters: "Clear", about: "About", aboutDesc: "A curated GPT-Image-2 prompt gallery with bilingual categories and case titles. Prompt bodies stay in their original language.", footerBrand: "GPT PROMPTS", footerSub: "WEB", theme: "Toggle Theme", loading: "Loading data…", dataLoadError: "Data failed to load. Please refresh and try again.", imageUnavailable: "Image unavailable", skipToContent: "Skip to content", clickToZoom: "Click to zoom", closeImage: "Close", closePrompt: "Close prompt dialog", searchResults: "Search Results", discover: "Discover Work", language: "Toggle language" }
+        };
+        var CATEGORY_LABELS = {
+            'UI 与社交媒体': { zh: 'UI 与社交媒体', en: 'UI & Social Media' },
+            '人像与真实摄影': { zh: '人像与真实摄影', en: 'Portraits & Real Photography' },
+            '艺术与字体设计': { zh: '艺术与字体设计', en: 'Art & Typography' },
+            '商业海报与创意': { zh: '商业海报与创意', en: 'Commercial Posters & Creative' },
+            '其他创意案例': { zh: '其他创意案例', en: 'Other Creative Cases' },
+            '游戏与场景设定': { zh: '游戏与场景设定', en: 'Games & Scene Design' },
+            '角色与人物': { zh: '角色与人物', en: 'Characters & People' },
+            '品牌与 Logo': { zh: '品牌与 Logo', en: 'Brand & Logo' },
+            '建筑与空间': { zh: '建筑与空间', en: 'Architecture & Spaces' },
+            '图表与信息图': { zh: '图表与信息图', en: 'Charts & Infographics' },
+            '产品与电商': { zh: '产品与电商', en: 'Products & E-commerce' },
+            '历史与古典主题': { zh: '历史与古典主题', en: 'History & Classical Themes' },
+            '文档与出版': { zh: '文档与出版', en: 'Documents & Publishing' }
         };
 
         var data = [];
@@ -958,7 +1081,7 @@
         var visibleCount = BATCH_SIZE;
         var searchQuery = '';
         var selectedCategory = 'All';
-        var uiLanguage = 'zh';
+        var uiLanguage = getInitialLanguage();
         var theme = localStorage.getItem('theme') || 'light';
         var isSidebarOpen = false;
         var modalImage = null;
@@ -969,6 +1092,8 @@
         var lazyLoadedSet = {};
         var copiedTimeouts = {};
         var contentRenderToken = 0;
+        var searchDebounceTimer = null;
+        var dataReadyHandled = false;
 
         document.documentElement.className = theme;
 
@@ -976,6 +1101,93 @@
             var d = document.createElement('div');
             d.appendChild(document.createTextNode(str));
             return d.innerHTML;
+        }
+
+        function isSupportedLanguage(lang) {
+            return lang === 'zh' || lang === 'en';
+        }
+
+        function detectBrowserLanguage() {
+            var languages = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || navigator.userLanguage || ''];
+            for (var i = 0; i < languages.length; i++) {
+                if (String(languages[i] || '').toLowerCase().indexOf('zh') === 0) return 'zh';
+            }
+            return 'en';
+        }
+
+        function getInitialLanguage() {
+            var saved = localStorage.getItem(LANGUAGE_STORAGE_KEY);
+            if (isSupportedLanguage(saved)) return saved;
+            return detectBrowserLanguage();
+        }
+
+        function getHtmlLang(lang) {
+            return lang === 'zh' ? 'zh-CN' : 'en';
+        }
+
+        function applyLocaleMeta() {
+            var t = TRANSLATIONS[uiLanguage];
+            document.documentElement.lang = getHtmlLang(uiLanguage);
+            document.title = t.pageTitle;
+            var desc = document.querySelector('meta[name="description"]');
+            if (desc) desc.setAttribute('content', t.pageDescription);
+            var skip = document.getElementById('skip-link');
+            if (skip) skip.textContent = t.skipToContent;
+        }
+
+        function getCategoryLabel(category, lang) {
+            if (category === 'All') return TRANSLATIONS[lang].allPrompts;
+            var labels = CATEGORY_LABELS[category];
+            if (labels && labels[lang]) return labels[lang];
+            if (lang === 'en') {
+                for (var i = 0; i < data.length; i++) {
+                    if (data[i].category === category && data[i].categoryEn) return data[i].categoryEn;
+                }
+            }
+            return category;
+        }
+
+        function getLocalizedTitle(item, lang) {
+            return lang === 'en' ? (item.titleEn || item.title || '') : (item.title || item.titleEn || '');
+        }
+
+        function buildSearchableText(item) {
+            return [item.title, item.titleEn, item.author, item.category, item.categoryEn, item.prompt].join(' ').toLowerCase();
+        }
+
+        function getSearchableText(item) {
+            if (!item._searchText) item._searchText = buildSearchableText(item);
+            return item._searchText;
+        }
+
+        function prepareData(items) {
+            data = Array.isArray(items) ? items : [];
+            for (var i = 0; i < data.length; i++) {
+                data[i]._searchText = buildSearchableText(data[i]);
+            }
+        }
+
+        function clearSearchDebounce() {
+            if (!searchDebounceTimer) return;
+            clearTimeout(searchDebounceTimer);
+            searchDebounceTimer = null;
+        }
+
+        function scheduleContentBuild() {
+            clearSearchDebounce();
+            searchDebounceTimer = setTimeout(function() {
+                searchDebounceTimer = null;
+                buildContent();
+            }, 180);
+        }
+
+        function renderLoadingState(message, isError) {
+            var root = document.getElementById('root');
+            if (!root) return;
+            root.innerHTML = '<div class="loading-screen" role="status" aria-live="polite">' +
+                (isError ? '<div class="no-results-icon">' + iconHTML('search-x', 'w-16 h-16') + '</div>' : '<div class="loading-spinner animate-spin"></div>') +
+                '<div class="loading-text">' + esc(message) + '</div>' +
+                '</div>';
         }
 
         function iconHTML(name, cls) {
@@ -986,7 +1198,7 @@
                 if (wm) w = parseFloat(wm[1]) * 4;
                 if (hm) h = parseFloat(hm[1]) * 4;
             }
-            return '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline-flex;flex-shrink:0;">' + (ICONS[name] || '') + '</svg>';
+            return '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" style="display:inline-flex;flex-shrink:0;">' + (ICONS[name] || '') + '</svg>';
         }
 
         function getGenerateUrl(prompt) {
@@ -1069,14 +1281,39 @@
 
         function getFilteredData() {
             var f = [];
+            var q = searchQuery.trim().toLowerCase();
             for (var i = 0; i < data.length; i++) {
                 var it = data[i];
                 var catOk = selectedCategory === 'All' || it.category === selectedCategory;
                 if (!catOk) continue;
-                var q = searchQuery.toLowerCase();
-                if (it.title.toLowerCase().includes(q) || (it.titleEn && it.titleEn.toLowerCase().includes(q)) || it.author.toLowerCase().includes(q) || it.prompt.toLowerCase().includes(q)) f.push(it);
+                if (!q || getSearchableText(it).includes(q)) f.push(it);
             }
             return f;
+        }
+
+        function markImageFallbackError(fallback) {
+            if (!fallback) return;
+            fallback.classList.add('is-error');
+            fallback.innerHTML = '<span class="prompt-card-img-fallback-text">' + esc(TRANSLATIONS[uiLanguage].imageUnavailable) + '</span>';
+        }
+
+        function createPromptImage(src, alt, fallback) {
+            var img = document.createElement('img');
+            img.src = src;
+            img.alt = alt;
+            img.width = 640;
+            img.height = 800;
+            img.loading = 'lazy';
+            img.decoding = 'async';
+            img.addEventListener('load', function() {
+                if (fallback && fallback.parentElement) fallback.remove();
+            });
+            img.addEventListener('error', function() {
+                markImageFallbackError(fallback);
+                img.remove();
+            });
+            img.addEventListener('click', function() { openModal(src, alt); });
+            return img;
         }
 
         function openModal(src, alt) {
@@ -1092,6 +1329,8 @@
             el.setAttribute('aria-label', TRANSLATIONS[uiLanguage].clickToZoom);
             el.innerHTML = '<button class="image-modal-close" type="button" aria-label="' + esc(TRANSLATIONS[uiLanguage].closeImage) + '">' + iconHTML('x', 'w-8 h-8') + '</button><img src="' + esc(src) + '" alt="' + esc(alt) + '" class="image-modal-img" />';
             document.getElementById('root').appendChild(el);
+            var modalImg = el.querySelector('.image-modal-img');
+            if (modalImg) modalImg.decoding = 'async';
             el.querySelector('.image-modal-close').addEventListener('click', closeModal);
             el.addEventListener('click', function(e) { if (e.target === el) closeModal(); });
             modalEscHandler = function(e) { if (e.key === 'Escape') closeModal(); };
@@ -1108,7 +1347,8 @@
 
         function openPromptModal(item, trigger) {
             var t = TRANSLATIONS[uiLanguage];
-            var titleText = uiLanguage === 'zh' ? item.title : (item.titleEn || item.title);
+            var titleText = getLocalizedTitle(item, uiLanguage);
+            var sourceActionHtml = item.tweetUrl ? '<a class="prompt-card-action-btn prompt-card-source-modal-btn" href="' + esc(item.tweetUrl) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(t.viewOnX) + '" title="' + esc(t.viewOnX) + '">' + iconHTML('external-link', 'w-4 h-4') + '<span class="prompt-action-text">' + esc(t.viewOnX) + '</span></a>' : '';
             closePromptModal(false);
             promptModalReturnFocus = trigger || document.activeElement;
 
@@ -1120,7 +1360,8 @@
                 '<button class="prompt-modal-close" type="button" aria-label="' + esc(t.closePrompt) + '">' + iconHTML('x', 'w-5 h-5') + '</button></div>' +
                 '<div class="prompt-modal-body"><pre class="prompt-modal-text"></pre></div>' +
                 '<div class="prompt-modal-actions"><button class="prompt-card-action-btn prompt-card-copy-btn prompt-modal-copy-btn" type="button" aria-label="' + esc(t.copy) + '" title="' + esc(t.copy) + '">' + iconHTML('copy', 'w-4 h-4') + '<span class="prompt-action-text">' + esc(t.copy) + '</span></button>' +
-                '<a class="prompt-card-action-btn prompt-card-generate-btn" href="' + esc(getGenerateUrl(item.prompt)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(t.generateSame) + '" title="' + esc(t.generateSame) + '">' + iconHTML('sparkle', 'w-4 h-4') + '<span class="prompt-action-text">' + esc(t.generateSame) + '</span></a></div>' +
+                sourceActionHtml +
+                '<a class="prompt-card-action-btn prompt-card-generate-btn" href="' + esc(getGenerateUrl(item.prompt)) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(t.generateSame) + '" title="' + esc(t.generateSame) + '">' + iconHTML('wand-sparkles', 'w-4 h-4') + '<span class="prompt-action-text">' + esc(t.generateSame) + '</span></a></div>' +
                 '</div>';
             document.getElementById('root').appendChild(el);
             el.querySelector('.prompt-modal-text').textContent = item.prompt;
@@ -1174,23 +1415,15 @@
             fb.className = 'prompt-card-img-fallback';
             imgWrap.appendChild(fb);
 
-            var src = item.image, alt = item.title;
+            var src = item.image, alt = getLocalizedTitle(item, lang);
             if (lazyLoadedSet[src]) {
-                var im = document.createElement('img');
-                im.src = src; im.alt = alt; im.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:10;cursor:zoom-in;';
-                im.addEventListener('click', function() { openModal(src, alt); });
-                imgWrap.appendChild(im);
-                fb.remove();
+                imgWrap.appendChild(createPromptImage(src, alt, fb));
             } else {
                 (function(ob) {
                     var ov = new IntersectionObserver(function(entries) {
                         if (entries[0].isIntersecting) {
                             lazyLoadedSet[src] = true;
-                            var img = document.createElement('img');
-                            img.src = src; img.alt = alt; img.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:10;cursor:zoom-in;';
-                            img.addEventListener('click', function() { openModal(src, alt); });
-                            ob.parentElement.appendChild(img);
-                            ob.remove();
+                            ob.parentElement.appendChild(createPromptImage(src, alt, ob));
                             ov.disconnect();
                         }
                     }, { rootMargin: '300px' });
@@ -1213,15 +1446,28 @@
                 e.stopPropagation();
                 openPromptModal(item, promptBtn);
             });
-            hoverActions.appendChild(promptBtn);
-
             if (item.tweetUrl) {
                 var vl = document.createElement('a');
-                vl.className = 'prompt-card-view-link'; vl.href = item.tweetUrl; vl.target = '_blank'; vl.rel = 'noopener noreferrer';
-                vl.innerHTML = iconHTML('external-link', 'w-3-5 h-3-5') + ' ' + esc(t.viewOnX);
+                vl.className = 'prompt-card-view-link prompt-card-source-link'; vl.href = item.tweetUrl; vl.target = '_blank'; vl.rel = 'noopener noreferrer';
+                vl.setAttribute('aria-label', t.viewOnX);
+                vl.title = t.viewOnX;
+                vl.innerHTML = iconHTML('external-link', 'w-3-5 h-3-5') + '<span>' + esc(t.viewOnX) + '</span>';
                 vl.addEventListener('click', function(e) { e.stopPropagation(); });
                 hoverActions.appendChild(vl);
             }
+
+            hoverActions.appendChild(promptBtn);
+
+            var generateLink = document.createElement('a');
+            generateLink.className = 'prompt-card-view-link prompt-card-generate-link';
+            generateLink.href = getGenerateUrl(item.prompt);
+            generateLink.target = '_blank';
+            generateLink.rel = 'noopener noreferrer';
+            generateLink.setAttribute('aria-label', t.generateSame);
+            generateLink.title = t.generateSame;
+            generateLink.innerHTML = iconHTML('wand-sparkles', 'w-3-5 h-3-5') + '<span>' + esc(t.generateSame) + '</span>';
+            generateLink.addEventListener('click', function(e) { e.stopPropagation(); });
+            hoverActions.appendChild(generateLink);
             overlay.appendChild(hoverActions);
             imgWrap.appendChild(overlay);
             card.appendChild(imgWrap);
@@ -1231,7 +1477,7 @@
 
             var title = document.createElement('h3');
             title.className = 'prompt-card-title';
-            title.textContent = lang === 'zh' ? item.title : (item.titleEn || item.title);
+            title.textContent = getLocalizedTitle(item, lang);
             body.appendChild(title);
             card.appendChild(body);
             return card;
@@ -1248,10 +1494,14 @@
                     var b = document.createElement('button');
                     var act = selectedCategory === cn;
                     b.className = 'cat-btn' + (act ? ' active' : '');
+                    b.type = 'button';
                     var ic = cn === 'All' ? 'grid' : 'tag';
-                    var dt = cn === 'All' ? t.allPrompts : cn;
+                    var dt = getCategoryLabel(cn, uiLanguage);
+                    b.setAttribute('aria-label', dt);
+                    if (act) b.setAttribute('aria-current', 'true');
                     b.innerHTML = '<span class="icon icon-4">' + iconHTML(ic, 'w-4 h-4') + '</span><span class="btn-text">' + esc(dt) + '</span>' + (act ? '<span class="btn-chevron icon icon-3">' + iconHTML('chevron-right', 'w-3 h-3') + '</span>' : '');
                     b.addEventListener('click', function() {
+                        clearSearchDebounce();
                         selectedCategory = cn;
                         isSidebarOpen = false;
                         visibleCount = BATCH_SIZE;
@@ -1266,10 +1516,19 @@
         }
 
         function updateHeaderUI() {
+            var t = TRANSLATIONS[uiLanguage];
+            applyLocaleMeta();
             var tb = document.getElementById('theme-btn');
-            if (tb) { tb.innerHTML = iconHTML(theme === 'dark' ? 'sun' : 'moon', 'w-5 h-5'); tb.title = TRANSLATIONS[uiLanguage].theme; }
+            if (tb) { tb.innerHTML = iconHTML(theme === 'dark' ? 'sun' : 'moon', 'w-5 h-5'); tb.title = t.theme; tb.setAttribute('aria-label', t.theme); }
             var lb = document.getElementById('lang-btn');
-            if (lb) lb.querySelector('.lang-text').textContent = uiLanguage;
+            if (lb) { lb.querySelector('.lang-text').textContent = uiLanguage.toUpperCase(); lb.title = t.language; lb.setAttribute('aria-label', t.language); }
+            var heading = document.getElementById('page-heading');
+            if (heading) heading.textContent = t.pageTitle;
+            var si = document.getElementById('search-input-el');
+            if (si) {
+                si.placeholder = t.searchPlaceholder;
+                si.setAttribute('aria-label', t.searchLabel);
+            }
         }
 
         function appendCards(grid, items) {
@@ -1315,9 +1574,9 @@
             var t = TRANSLATIONS[uiLanguage];
             var filtered = getFilteredData();
             var visible = filtered.slice(0, visibleCount);
-            var titleStr = searchQuery ? (uiLanguage === 'zh' ? '搜索结果' : 'Search Results') :
-                           (selectedCategory === 'All' ? (uiLanguage === 'zh' ? '探索作品' : 'Discover Art') : selectedCategory);
-            var catDisp = selectedCategory === 'All' ? t.allPrompts : selectedCategory;
+            var titleStr = searchQuery ? t.searchResults :
+                           (selectedCategory === 'All' ? t.discover : getCategoryLabel(selectedCategory, uiLanguage));
+            var catDisp = getCategoryLabel(selectedCategory, uiLanguage);
 
             var section = document.createElement('section');
             section.id = 'content-area';
@@ -1339,6 +1598,8 @@
             sh.appendChild(sl);
             var sr = document.createElement('div');
             sr.className = 'section-count';
+            sr.setAttribute('aria-live', 'polite');
+            sr.setAttribute('aria-atomic', 'true');
             sr.innerHTML = esc(t.found) + ' <span class="section-count-num">' + filtered.length + '</span> ' + esc(t.cases);
             sh.appendChild(sr);
             cm.appendChild(sh);
@@ -1359,6 +1620,7 @@
                 nr.innerHTML = '<div class="no-results-icon">' + iconHTML('search-x', 'w-16 h-16') + '</div><p class="no-results-text">' + esc(t.noResults) + '</p><button class="no-results-btn">' + esc(t.clearFilters) + '</button>';
                 cm.appendChild(nr);
                 nr.querySelector('.no-results-btn').addEventListener('click', function() {
+                    clearSearchDebounce();
                     searchQuery = ''; selectedCategory = 'All'; visibleCount = BATCH_SIZE;
                     var si = document.getElementById('search-input-el');
                     if (si) si.value = '';
@@ -1374,12 +1636,12 @@
             fi.className = 'footer-inner';
             var fbl = document.createElement('div');
             fbl.className = 'footer-brand';
-            fbl.innerHTML = '<div class="footer-brand-icon">' + iconHTML('zap', 'w-7 h-7') + '</div><div class="footer-brand-text"><span class="footer-brand-name">GPT</span><span class="footer-brand-sub">GALLERY</span></div>';
+            fbl.innerHTML = '<div class="footer-brand-icon">' + iconHTML('prompt-logo', 'w-7 h-7') + '</div><div class="footer-brand-text"><span class="footer-brand-name">' + esc(t.footerBrand) + '</span><span class="footer-brand-sub">' + esc(t.footerSub) + '</span></div>';
             fi.appendChild(fbl);
             var fr = document.createElement('div');
             fr.className = 'footer-right';
             var gl = document.createElement('a');
-            gl.className = 'footer-github-link'; gl.href = 'https://github.com/EvoLinkAI/awesome-gpt-image-2-prompts'; gl.target = '_blank';
+            gl.className = 'footer-github-link'; gl.href = GITHUB_REPO_URL; gl.target = '_blank'; gl.rel = 'noopener noreferrer'; gl.setAttribute('aria-label', 'GitHub: xxxily/gpt-prompts-web');
             gl.innerHTML = iconHTML('github', 'w-6 h-6');
             fr.appendChild(gl);
             var fc = document.createElement('p');
@@ -1405,7 +1667,7 @@
 
             var sb = document.createElement('aside');
             sb.className = 'sidebar';
-            sb.innerHTML = '<div class="sidebar-inner"><div class="sidebar-logo"><div class="sidebar-logo-icon">' + iconHTML('sparkles', 'w-6 h-6') + '</div><div class="sidebar-logo-text"><span class="sidebar-logo-brand">GPT</span><span class="sidebar-logo-sub">GALLERY</span></div></div><div class="sidebar-cat-label">' + esc(t.categories) + '</div><nav class="sidebar-nav" id="sidebar-nav"></nav></div>';
+            sb.innerHTML = '<div class="sidebar-inner"><div class="sidebar-logo"><div class="sidebar-logo-icon">' + iconHTML('prompt-logo', 'w-6 h-6') + '</div><div class="sidebar-logo-text"><span class="sidebar-logo-brand">' + esc(t.footerBrand) + '</span><span class="sidebar-logo-sub">' + esc(t.footerSub) + '</span></div></div><div class="sidebar-cat-label">' + esc(t.categories) + '</div><nav class="sidebar-nav" id="sidebar-nav"></nav></div>';
             var about = document.createElement('div');
             about.className = 'sidebar-about';
             about.innerHTML = '<div class="sidebar-about-card"><h4 class="sidebar-about-title">' + esc(t.about) + '</h4><p class="sidebar-about-desc">' + esc(t.aboutDesc) + '</p></div>';
@@ -1420,25 +1682,44 @@
             var main = document.createElement('main');
             main.className = 'main-content';
             main.id = 'main-area';
+            main.tabIndex = -1;
+            main.setAttribute('aria-labelledby', 'page-heading');
+
+            var pageHeading = document.createElement('h1');
+            pageHeading.id = 'page-heading';
+            pageHeading.className = 'sr-only';
+            pageHeading.textContent = t.pageTitle;
+            main.appendChild(pageHeading);
 
             var header = document.createElement('header');
             header.className = 'header';
 
             var mb = document.createElement('button');
             mb.className = 'sidebar-toggle sidebar-toggle-btn';
+            mb.type = 'button';
+            mb.title = t.categories;
+            mb.setAttribute('aria-label', t.categories);
             mb.innerHTML = iconHTML('menu', 'w-5 h-5');
             mb.addEventListener('click', function() { isSidebarOpen = true; wrap.classList.add('sidebar-open'); });
             header.appendChild(mb);
 
             var sw = document.createElement('div');
             sw.className = 'search-wrapper';
-            sw.innerHTML = '<span class="search-icon-pos icon icon-4">' + iconHTML('search', 'w-4 h-4') + '</span>';
+            sw.innerHTML = '<label class="sr-only" for="search-input-el">' + esc(t.searchLabel) + '</label><span class="search-icon-pos icon icon-4">' + iconHTML('search', 'w-4 h-4') + '</span>';
             var si = document.createElement('input');
             si.type = 'text'; si.className = 'search-input'; si.id = 'search-input-el';
+            si.name = 'prompt-search';
+            si.autocomplete = 'off';
             si.placeholder = t.searchPlaceholder; si.value = searchQuery;
+            si.setAttribute('aria-label', t.searchLabel);
             si.addEventListener('input', function() {
                 searchQuery = si.value;
                 visibleCount = BATCH_SIZE;
+                scheduleContentBuild();
+            });
+            si.addEventListener('keydown', function(e) {
+                if (e.key !== 'Enter') return;
+                clearSearchDebounce();
                 buildContent();
             });
             sw.appendChild(si);
@@ -1448,7 +1729,7 @@
             acts.className = 'header-actions';
 
             var tb = document.createElement('button');
-            tb.className = 'header-btn'; tb.id = 'theme-btn'; tb.title = t.theme;
+            tb.className = 'header-btn'; tb.id = 'theme-btn'; tb.title = t.theme; tb.setAttribute('aria-label', t.theme);
             tb.innerHTML = iconHTML(theme === 'dark' ? 'sun' : 'moon', 'w-5 h-5');
             tb.addEventListener('click', function() {
                 theme = theme === 'dark' ? 'light' : 'dark';
@@ -1456,14 +1737,16 @@
                 localStorage.setItem('theme', theme);
                 tb.innerHTML = iconHTML(theme === 'dark' ? 'sun' : 'moon', 'w-5 h-5');
                 tb.title = TRANSLATIONS[uiLanguage].theme;
+                tb.setAttribute('aria-label', TRANSLATIONS[uiLanguage].theme);
             });
             acts.appendChild(tb);
 
             var lb = document.createElement('button');
-            lb.className = 'header-btn header-btn-lang'; lb.id = 'lang-btn';
-            lb.innerHTML = '<span class="icon icon-4">' + iconHTML('languages', 'w-4 h-4') + '</span><span class="lang-text uppercase">' + esc(uiLanguage) + '</span>';
+            lb.className = 'header-btn header-btn-lang'; lb.id = 'lang-btn'; lb.title = t.language; lb.setAttribute('aria-label', t.language);
+            lb.innerHTML = '<span class="icon icon-4">' + iconHTML('languages', 'w-4 h-4') + '</span><span class="lang-text uppercase">' + esc(uiLanguage.toUpperCase()) + '</span>';
             lb.addEventListener('click', function() {
                 uiLanguage = uiLanguage === 'zh' ? 'en' : 'zh';
+                localStorage.setItem(LANGUAGE_STORAGE_KEY, uiLanguage);
                 updateHeaderUI();
                 buildSidebarButtons();
                 buildContent();
@@ -1484,16 +1767,26 @@
         }
 
         // === INIT ===
-        function waitForData() {
-            if (window.PROMPTS_DATA) {
-                data = window.PROMPTS_DATA;
-                isLoading = false;
-                buildShell();
-            } else {
-                setTimeout(waitForData, 100);
-            }
+        function startAppWhenDataReady() {
+            if (dataReadyHandled || !window.PROMPTS_DATA) return;
+            dataReadyHandled = true;
+            prepareData(window.PROMPTS_DATA);
+            isLoading = false;
+            buildShell();
         }
-        waitForData();
+
+        function showDataLoadError() {
+            if (dataReadyHandled) return;
+            isLoading = false;
+            renderLoadingState(TRANSLATIONS[uiLanguage].dataLoadError, true);
+        }
+
+        window.__PROMPTS_DATA_READY__ = startAppWhenDataReady;
+        window.__PROMPTS_DATA_FAILED__ = showDataLoadError;
+        applyLocaleMeta();
+        renderLoadingState(TRANSLATIONS[uiLanguage].loading, false);
+        if (window.__PROMPTS_DATA_FAILED_PENDING__) showDataLoadError();
+        startAppWhenDataReady();
     })();
     </script>
 </body>
