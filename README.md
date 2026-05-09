@@ -1,0 +1,77 @@
+# GPT Prompts Web
+
+A lightweight static gallery for browsing GPT-Image-2 prompt cases. The app is built as plain HTML/CSS/JavaScript and reads its gallery records from the root-level `data.js` file.
+
+## Features
+
+- **Bilingual UI**: Chinese and English labels for navigation, search, page metadata, categories, and case titles.
+- **Language-aware first visit**: the initial language follows the browser language (`zh*` -> Chinese, all others -> English) until the user manually switches language.
+- **Persistent preferences**: theme and manually selected UI language are saved in `localStorage`.
+- **Prompt-safe localization**: prompt bodies stay in their original language; only UI metadata such as categories and titles is localized.
+- **Static deployment**: no build step is required for the current app.
+
+## Quick Start
+
+Run any static file server from the project root:
+
+```bash
+python3 -m http.server 8080
+```
+
+Then open:
+
+```text
+http://localhost:8080
+```
+
+You can also open `index.html` directly in a browser, but serving from localhost is recommended for consistent asset loading.
+
+## Project Structure
+
+```text
+.
+├── index.html                  # Static gallery UI, styles, and runtime logic
+├── data.js                     # Generated prompt case data consumed by the page
+├── scripts/
+│   └── import_awesome_gpt_image_2.py
+├── docs/
+│   └── data-import.md          # Data refresh workflow notes
+├── THIRD_PARTY_NOTICES.md      # Source and license notes
+└── repo/                       # Bundled upstream snapshot and mirrored assets
+```
+
+## Data Workflow
+
+The page loads data through:
+
+```html
+<script src="./data.js"></script>
+```
+
+To refresh merged data, use the dedicated importer instead of running scripts inside `repo/` directly:
+
+```bash
+python3 scripts/import_awesome_gpt_image_2.py --download-images
+```
+
+See [`docs/data-import.md`](docs/data-import.md) for details.
+
+## Internationalization Notes
+
+- `index.html` owns the runtime translation table and language toggle.
+- `data.js` includes `categoryEn` and `titleEn` metadata for English display.
+- The app intentionally does **not** translate `prompt` text because prompt wording is part of the original case data.
+- User language is only fixed after clicking the language switch; otherwise first visit follows browser language.
+
+## Data Sources & Acknowledgements
+
+This project reorganizes and presents prompt data inspired by and derived from these open-source projects:
+
+- [EvoLinkAI/awesome-gpt-image-2-API-and-Prompts](https://github.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts) — curated GPT-Image-2 prompt/API cases and community examples.
+- [freestylefly/awesome-gpt-image-2](https://github.com/freestylefly/awesome-gpt-image-2) — structured GPT-Image-2 prompt cases, templates, and prompt-engineering references.
+
+Please check each upstream repository for its latest license and attribution requirements. This repository also keeps source notes in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+
+## Repository
+
+Project repository: <https://github.com/xxxily/gpt-prompts-web>
