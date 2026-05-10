@@ -6,9 +6,21 @@ The static gallery reads the root-level `data.js` file through:
 <script src="./data.js"></script>
 ```
 
-Do **not** regenerate the root `data.js` with `repo/scripts/prepare_data.py` alone. That script belongs to the older bundled source snapshot and only parses the local EvoLinkAI README/tweet metadata. Running it by itself would omit merged cases and localization metadata imported from `freestylefly/awesome-gpt-image-2`.
+Do **not** regenerate the root `data.js` with `repo/scripts/prepare_data.py` alone. That script belongs to the older bundled source snapshot and only parses legacy EvoLinkAI README/tweet metadata. Running it by itself would omit split `cases/*.md` records, merged cases, and localization metadata imported from both upstream sources.
 
-Use the dedicated importer instead:
+Use the dedicated importer instead. For the normal repeat sync from a fresh EvoLinkAI checkout:
+
+```bash
+rm -rf /tmp/evolink-gpt-image-2
+git clone --depth 1 https://github.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts.git /tmp/evolink-gpt-image-2
+python3 scripts/import_awesome_gpt_image_2.py \
+  --evolink-source-dir /tmp/evolink-gpt-image-2 \
+  --sync-evolink-snapshot \
+  --download-images
+python3 scripts/generate_webp_images.py
+```
+
+If `repo/` is already up to date and you only want to re-merge data:
 
 ```bash
 python3 scripts/import_awesome_gpt_image_2.py --download-images
@@ -17,20 +29,23 @@ python3 scripts/import_awesome_gpt_image_2.py --download-images
 ## What the importer does
 
 1. Parses the existing root `data.js` as the canonical current gallery data.
-2. Repairs existing empty prompts/images from the bundled README or raw tweet metadata when available.
-3. Fetches upstream `data/cases.json` from `freestylefly/awesome-gpt-image-2`.
-4. Deduplicates by exact prompt and by same-source prompt/title similarity.
-5. Preserves distinct same-source prompts as separate cases.
-6. Adds source metadata (`sourceRepo`, `sourceCaseId`, `styles`, `scenes`, `githubUrl`) for imported records.
-7. Normalizes localization metadata (`categoryEn` and available `titleEn`) for gallery display.
-8. Mirrors upstream images locally when `--download-images` is used.
-9. Validates unique IDs, required fields, and local image paths before writing `data.js`.
-10. After importing or adding images, run `python3 scripts/generate_webp_images.py` to create missing WebP siblings.
+2. Optionally syncs a fresh EvoLinkAI checkout into `repo/` with `--sync-evolink-snapshot`.
+3. Parses EvoLinkAI split category files under `cases/*.md` plus bundled legacy metadata when available.
+4. Fetches upstream `data/cases.json` from `freestylefly/awesome-gpt-image-2`.
+5. Deduplicates by exact prompt and by same-source prompt/title similarity.
+6. Collapses remaining exact-prompt duplicates and records merged source links in `alternateSources`.
+7. Collapses duplicate-image cases by local file hash or remote image URL, even when titles/prompts differ.
+8. Collapses near-identical duplicate images with a conservative dHash + thumbnail RMS check.
+9. Preserves distinct same-source prompts as separate cases when the prompt/title content and output image differ.
+10. Adds source metadata (`sourceRepo`, `sourceCaseId`, `sourceCategorySlug`, `styles`, `scenes`, `githubUrl`) for imported records.
+11. Normalizes localization metadata (`categoryEn` and `titleEn`) for gallery display.
+12. Mirrors upstream images locally when `--download-images` is used.
+13. Validates unique IDs, required fields, and local image paths before writing `data.js`.
+14. After importing or adding images, run `python3 scripts/generate_webp_images.py` to create missing WebP siblings.
 
 ## Current import summary
 
-The current merge integrated upstream data into 531 unique gallery records. Imported records from `freestylefly/awesome-gpt-image-2` are namespaced with IDs like `awesome-gpt-image-2-case-405`, while older local records keep their original tweet IDs.
-
+The current merge integrated upstream data into 734 unique gallery records after collapsing 68 exact duplicate-image groups and 11 near-identical duplicate-image groups. The latest EvoLinkAI sync used commit `42bd363` (`feat: add 19 new GPT-Image-2 prompt cases (May 9 daily batch)`) and parsed 436 EvoLinkAI cases from split category files. Imported records from `freestylefly/awesome-gpt-image-2` are namespaced with IDs like `awesome-gpt-image-2-case-405`, while X-sourced EvoLinkAI records keep their tweet status IDs when possible. Merged duplicate records retain source/title/prompt details in `alternateSources`.
 
 ## Source attribution
 

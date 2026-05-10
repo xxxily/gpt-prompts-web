@@ -15,6 +15,6 @@ This project includes GPT-Image-2 case metadata, prompts, and mirrored example i
 - License: MIT License.
 - Copyright: Copyright (c) 2026 freestylefly.
 
-The imported records are marked in `data.js` with source metadata such as `sourceRepo`, `sourceCaseId`, `author`, `tweetUrl`, and `githubUrl` when available. Prompt bodies are preserved in their original language and source attribution fields are retained per record when present.
+The imported records are marked in `data.js` with source metadata such as `sourceRepo`, `sourceCaseId`, `sourceCategorySlug`, `author`, `tweetUrl`, and `githubUrl` when available. Exact duplicate prompts or duplicate output images may also include `alternateSources` so merged upstream titles, prompts, and attributions are not lost. Prompt bodies are preserved in their original language and source attribution fields are retained per record when present.
 
 The current merge workflow is documented in `docs/data-import.md` and implemented by `scripts/import_awesome_gpt_image_2.py`.

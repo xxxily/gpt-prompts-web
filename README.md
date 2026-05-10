@@ -49,10 +49,15 @@ The page loads data through:
 <script src="./data.js"></script>
 ```
 
-To refresh merged data, use the dedicated importer instead of running scripts inside `repo/` directly:
+To refresh merged data, use the dedicated importer instead of running scripts inside `repo/` directly. When syncing a fresh EvoLinkAI checkout:
 
 ```bash
-python3 scripts/import_awesome_gpt_image_2.py --download-images
+git clone --depth 1 https://github.com/EvoLinkAI/awesome-gpt-image-2-API-and-Prompts.git /tmp/evolink-gpt-image-2
+python3 scripts/import_awesome_gpt_image_2.py \
+  --evolink-source-dir /tmp/evolink-gpt-image-2 \
+  --sync-evolink-snapshot \
+  --download-images
+python3 scripts/generate_webp_images.py
 ```
 
 See [`docs/data-import.md`](docs/data-import.md) for details.
