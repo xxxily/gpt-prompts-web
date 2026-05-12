@@ -1,10 +1,9 @@
 # Data Import Workflow
 
-The static gallery reads the root-level `data.js` file through:
-
-```html
-<script src="./data.js"></script>
-```
+The static gallery reads the root-level `data.js` file through a generated
+`data.manifest.json` file. The page first fetches the manifest without cache,
+then requests `data.js?v=<content-hash>` so browsers do not keep serving stale
+gallery data after a publish.
 
 Do **not** regenerate the root `data.js` with `repo/scripts/prepare_data.py` alone. That script belongs to the older bundled source snapshot and only parses legacy EvoLinkAI README/tweet metadata. Running it by itself would omit split `cases/*.md` records, merged cases, and localization metadata imported from both upstream sources.
 
@@ -41,7 +40,8 @@ python3 scripts/import_awesome_gpt_image_2.py --download-images
 11. Normalizes localization metadata (`categoryEn` and `titleEn`) for gallery display.
 12. Mirrors upstream images locally when `--download-images` is used.
 13. Validates unique IDs, required fields, and local image paths before writing `data.js`.
-14. After importing or adding images, run `python3 scripts/generate_webp_images.py` to create missing WebP siblings.
+14. Writes `data.manifest.json` with the current `data.js` content hash and generation timestamp for cache busting.
+15. After importing or adding images, run `python3 scripts/generate_webp_images.py` to create missing WebP siblings.
 
 ## Current import summary
 

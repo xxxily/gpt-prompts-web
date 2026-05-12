@@ -8,6 +8,7 @@ A lightweight static gallery for browsing GPT-Image-2 prompt cases. The app is b
 - **Language-aware first visit**: the initial language follows the browser language (`zh*` -> Chinese, all others -> English) until the user manually switches language.
 - **Persistent preferences**: theme and manually selected UI language are saved in `localStorage`.
 - **Prompt-safe localization**: prompt bodies stay in their original language; only UI metadata such as categories and titles is localized.
+- **Cache-safe data refreshes**: data updates write a version manifest, and the page requests `data.js` with that version to avoid stale browser cache.
 - **Static deployment**: no build step is required for the current app.
 
 ## Quick Start
@@ -32,6 +33,7 @@ You can also open `index.html` directly in a browser, but serving from localhost
 .
 ├── index.html                  # Static gallery UI, styles, and runtime logic
 ├── data.js                     # Generated prompt case data consumed by the page
+├── data.manifest.json          # Generated cache-busting version for data.js
 ├── scripts/
 │   ├── generate_webp_images.py
 │   └── import_awesome_gpt_image_2.py
@@ -43,11 +45,9 @@ You can also open `index.html` directly in a browser, but serving from localhost
 
 ## Data Workflow
 
-The page loads data through:
-
-```html
-<script src="./data.js"></script>
-```
+The page loads data by fetching `data.manifest.json` without cache, then loading
+`data.js?v=<content-hash>`. This keeps the data payload cacheable while forcing a
+fresh URL whenever the generated data changes.
 
 To refresh merged data, use the dedicated importer instead of running scripts inside `repo/` directly. When syncing a fresh EvoLinkAI checkout:
 

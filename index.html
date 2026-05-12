@@ -11,8 +11,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 
-    <script src="./data.js" defer onload="window.__PROMPTS_DATA_READY__ && window.__PROMPTS_DATA_READY__()" onerror="window.__PROMPTS_DATA_FAILED__ && window.__PROMPTS_DATA_FAILED__()"></script>
-
     <script>
         // Inline SVG icons - Lucide replacement
         const ICONS = {
@@ -42,6 +40,43 @@
         window.__PROMPTS_DATA_FAILED_PENDING__ = false;
         window.__PROMPTS_DATA_READY__ = function() { window.__PROMPTS_DATA_READY_PENDING__ = true; };
         window.__PROMPTS_DATA_FAILED__ = function() { window.__PROMPTS_DATA_FAILED_PENDING__ = true; };
+    </script>
+    <script>
+        (function() {
+            // Resolve a tiny manifest first so stale HTML can still request the current data payload.
+            var dataUrl = './data.js';
+            var manifestUrl = './data.manifest.json';
+            var requestToken = Date.now().toString(36);
+
+            function loadDataScript(version) {
+                var script = document.createElement('script');
+                script.src = dataUrl + '?v=' + encodeURIComponent(version || ('fallback-' + requestToken));
+                script.onload = function() {
+                    window.__PROMPTS_DATA_READY__ && window.__PROMPTS_DATA_READY__();
+                };
+                script.onerror = function() {
+                    window.__PROMPTS_DATA_FAILED__ && window.__PROMPTS_DATA_FAILED__();
+                };
+                document.head.appendChild(script);
+            }
+
+            if (typeof fetch !== 'function') {
+                loadDataScript('fallback-' + requestToken);
+                return;
+            }
+
+            fetch(manifestUrl + '?t=' + requestToken, { cache: 'no-store' })
+                .then(function(response) {
+                    if (!response.ok) throw new Error('Data manifest request failed');
+                    return response.json();
+                })
+                .then(function(manifest) {
+                    loadDataScript(manifest && manifest.version);
+                })
+                .catch(function() {
+                    loadDataScript('fallback-' + requestToken);
+                });
+        })();
     </script>
 
     <style>
